@@ -102,6 +102,7 @@ Both run every test, then serve the [scoreboard](http://localhost:8000/) and the
 - To open only the "your browser" page, without downloading browsers or running tests: `npm ci && npm run preview`. The scoreboard stays empty.
 - To run the tests without serving them: `npm test`, or `node tools/run.mjs chromium` for one browser.
 - Docker copies the files when it builds, so run the command again after you edit a test.
+- If port 8000 is busy, run `PORT=8001 npm start`. With Docker, change the first `8000` in `compose.yaml` to `8001`. Then open port 8001.
 
 A failing test is a result, not a broken build. `npm test` fails only when the run cannot be trusted: a file or font does not load, or the canary passes.
 
