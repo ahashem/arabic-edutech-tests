@@ -11,7 +11,8 @@
 <meta name="countries" content="EG SA">
 <meta name="fuzzy" content="maxDifference=255;totalPixels=10">
 <meta name="measure" content="characters">
-<meta name="note" content="The number and ٪ are typed together, as one token. Typing ٪ as a separate operator is not tested here.">
+<meta name="note" content="The number and ٪ are typed together, as one token. Typing ٪ as a separate operator is not tested here. MathJax draws ٪ on the right. Typing ٪ first (٪٢٥) draws it on the left, but the text is then stored in the wrong order.">
+<meta name="note-ar" content="يرسم MathJax علامة ٪ على يمين العدد. إذا كتبت ٪ أولًا (‎٪٢٥‎) ظهرت على يساره، لكن النص يُحفظ عندئذ بترتيب خاطئ.">
 <link rel="stylesheet" href="../support/maths.css">
 <style>#box { position: relative; } #box > * { position: absolute; right: 90px; }</style>
 <div id="box"><math dir="rtl" data-tex="٢٥٪"><mn>٢٥٪</mn></math></div>
