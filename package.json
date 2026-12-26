@@ -1,0 +1,18 @@
+{
+  "name": "arabic-edutech-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/run.mjs",
+    "serve": "node tools/serve.mjs site"
+  },
+  "devDependencies": {
+    "@fontsource/amiri": "6.0.0",
+    "@fontsource/stix-two-math": "6.0.0",
+    "katex": "0.19.2",
+    "mathjax": "4.1.3",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

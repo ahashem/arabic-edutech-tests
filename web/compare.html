@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic EdTech tests: one result</title>
+<link rel="stylesheet" href="site.css">
+<nav><a href="index.html">Results</a><a href="browser.html">Run in your browser</a></nav>
+<main></main>
+<script type="module">
+const query = new URLSearchParams(location.search);
+const { tests, results } = await (await fetch("results/results.json")).json();
+const test = tests.find(({ id }) => id === query.get("test"));
+const column = query.get("column");
+const result = results[test.id][column];
+const main = document.querySelector("main");
+const add = (tag, props) => main.appendChild(Object.assign(document.createElement(tag), props));
+add("h1", { textContent: test.title });
+add("p", { textContent: test.assert });
+add("p", { textContent: `${column}: ${result.pass ? "✓ pass" : `✗ fail. ${result.note}`}`, className: result.pass ? "pass" : "fail" });
+for (const [kind, label] of [["test", "Test"], ["ref", "Reference"]]) {
+  const figure = add("figure", {});
+  figure.append(
+    Object.assign(document.createElement("img"), { src: `results/${result.image}-${kind}.png`, alt: `${label} as drawn in this run`, className: "shot" }),
+    Object.assign(document.createElement("figcaption"), { textContent: `${label} as drawn in this run` }),
+  );
+}
+const details = add("p", {});
+for (const [text, href] of [
+  ["Test source", `tests/${test.test}`],
+  ["Reference source", `tests/${test.match}`],
+  ["Specification", test.help],
+]) details.append(Object.assign(document.createElement("a"), { textContent: text, href }), " · ");
+details.append(`Styles: ${test.styles.join(", ") || "none"}. Countries: ${test.countries.join(", ") || "none"}. Criterion: ${test.criterion || "not set yet"}.`);
+</script>
