@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic EdTech tests: scope</title>
+<link rel="stylesheet" href="site.css">
+<nav><a href="index.html">Results</a><a href="browser.html">Run in your browser</a><a href="scope.html">Scope</a></nav>
+<section lang="ar" dir="rtl">
+<h1>بيان النطاق</h1>
+<p>تختبر هذه المجموعة هل ترسم المتصفحات ومكتبات الرياضيات المعادلات العربية رسمًا صحيحًا. كل اختبار صفحة صغيرة تتحقق من حقيقة تقنية واحدة، وبجانبها صفحة مرجعية تبني الشكل الصحيح بطريقة أخرى. ينجح الاختبار إذا تطابق الشكلان.</p>
+<h3>ما نختبره</h3>
+<ul>
+<li>الاتجاه: ترتيب الحدود والأسس والجذور والجداول والأقواس الكبيرة في الرياضيات المكتوبة من اليمين إلى اليسار.</li>
+<li>الأرقام: ٠–٩ و۰–۹ و0–9، مع الفاصلة العشرية وفاصلة الآلاف وعلامة النسبة المئوية.</li>
+<li>الحروف: أسماء الدوال المتصلة مثل جا، والمتغيرات المنفصلة مثل س ص، وأشكال الحروف الرياضية العربية الخاصة.</li>
+<li>الرموز المعكوسة: الجذور والأقواس وعلامات المقارنة والمجاميع والتكاملات.</li>
+<li>الكلمات الممدودة: رموز مثل نهـــا تتسع بقدر ما يُكتب تحتها.</li>
+<li>النص العربي مع الرياضيات: معادلات داخل جملة عربية، وكلمات عربية داخل معادلة.</li>
+</ul>
+<p>كل أساليب الكتابة مشمولة. يسأل الاختبار: هل تستطيع الأداة رسم هذا الأسلوب رسمًا صحيحًا؟ ولا يسأل أي أسلوب ينبغي أن يستعمله بلد ما. أسماء البلدان وسوم للتصفية فقط.</p>
+<h3>ما نتركه لأنه يعمل أصلًا</h3>
+<ul>
+<li>الكسور البسيطة المكتوبة بسطًا فوق مقام. شكلها واحد في الاتجاهين، ورسمتها كل الأدوات رسمًا صحيحًا في تجربتنا الأولى.</li>
+<li>ترتيب النص المختلط واتصال الحروف في فقرات HTML العادية. تتبع المتصفحات فيهما قواعد يونيكود وCSS، ولهذه القواعد اختباراتها.</li>
+<li>ما تختبره Web Platform Tests في المتصفحات. نضع رابطًا إلى اختبارها، ونطبّق الحالة نفسها على المكتبات فقط.</li>
+</ul>
+<h3>ما نتركه لأنه لا يخص العربية ولا الكتابة من اليمين</h3>
+<ul>
+<li>تنسيق الرياضيات المشترك بين كل اللغات، مثل المسافات وسُمك الخطوط وحجم الخط.</li>
+<li>صحة الإجابة أو الدرس أو الترجمة.</li>
+<li>السرعة وحجم الملفات وسهولة الوصول عمومًا.</li>
+</ul>
+<h3>ما نؤجله</h3>
+<ul>
+<li>الشيفرة داخل النص العربي، وقارئات الشاشة، وحقول إدخال الإجابة، والخطوط العربية عمومًا. يمكن أن يصبح كل منها مجلدًا مستقلًا.</li>
+</ul>
+<p>درجة التأكد. يذكر كل اختبار مرجعه. وإذا لم تحدد أي مواصفة الشكل الصحيح، وسمنا الاختبار بكلمة «عُرف» ولم نحسبه في النتيجة الرئيسية.</p>
+<p>لا يوجد بعد اختبار لكل ما ورد هنا. ولا يوجد حتى الآن اختبار موسوم بكلمة «عُرف».</p>
+</section>
+<section>
+<h2>Scope</h2>
+<p>This suite tests whether browsers and maths libraries draw Arabic maths correctly. Each test is a small page that checks one technical fact, next to a reference page that builds the correct result another way. A test passes when the two look the same.</p>
+<h3>What we test</h3>
+<ul>
+<li>Direction: the order of terms, powers, roots, tables and braces in right-to-left maths.</li>
+<li>Digits: ٠–٩, ۰–۹ and 0–9, with their decimal, thousands and percent signs.</li>
+<li>Letters: joined function names such as جا, separate variables such as س ص, and the special Arabic maths letter shapes.</li>
+<li>Mirrored symbols: roots, brackets, comparison signs, sums and integrals.</li>
+<li>Stretched words: operators such as نهـــا that widen to match what is written under them.</li>
+<li>Arabic text mixed with maths: equations inside Arabic sentences, and Arabic words inside equations.</li>
+</ul>
+<p>Every style counts. A test asks whether a tool can draw a style correctly, never which style a country should use. Country names are only labels for filtering.</p>
+<h3>What we leave out because it already works</h3>
+<ul>
+<li>Simple stacked fractions. They look the same in both directions, and every tool in our first run drew them correctly.</li>
+<li>Basic bidirectional text and letter joining in ordinary HTML paragraphs. Browsers follow the Unicode and CSS rules, which have their own tests.</li>
+<li>Browser behaviour that Web Platform Tests already checks. We link to those tests and run the same case only on libraries.</li>
+</ul>
+<h3>What we leave out because it is not about Arabic or right-to-left</h3>
+<ul>
+<li>Maths layout that is the same in every language, such as spacing, line thickness and font size.</li>
+<li>Whether an answer, lesson or translation is right.</li>
+<li>Speed, file size and general accessibility.</li>
+</ul>
+<h3>What we leave for later</h3>
+<ul>
+<li>Code inside Arabic text, screen readers, answer input fields and general Arabic fonts. Each can become its own folder.</li>
+</ul>
+<p>How sure we are. Each test names its reference. Where no standard defines the answer, the test is marked “convention” and does not count in the main score.</p>
+<p>Not everything listed here has a test yet. So far no test is marked “convention”.</p>
+<p>Web Platform Tests for browsers: <a href="https://searchfox.org/firefox-main/source/testing/web-platform/tests/mathml/presentation-markup/direction/direction-overall.html">right-to-left direction</a>, <a href="https://searchfox.org/firefox-main/source/testing/web-platform/tests/mathml/presentation-markup/direction/direction.html">default direction</a>.</p>
+</section>
