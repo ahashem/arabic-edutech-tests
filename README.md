@@ -83,12 +83,25 @@ Not everything listed here has a test yet. So far no test is marked “conventio
 
 ## Run it
 
+With Docker (nothing else to install). This uses the same Ubuntu release and browser versions as CI:
+
+```sh
+docker compose up --build
+```
+
+Or with Node 22, with your system's libraries and fonts, so results can differ from the published ones:
+
 ```sh
 npm ci
 npx playwright install --with-deps chromium firefox webkit
-npm test            # or: node tools/run.mjs chromium
-python3 -m http.server -d site 8000
+npm start
 ```
+
+Both run every test, then serve the [scoreboard](http://localhost:8000/) and the [your browser page](http://localhost:8000/browser.html) until you press Ctrl+C. The first run downloads the browsers.
+
+- To open only the "your browser" page, without downloading browsers or running tests: `npm ci && npm run preview`. The scoreboard stays empty.
+- To run the tests without serving them: `npm test`, or `node tools/run.mjs chromium` for one browser.
+- Docker copies the files when it builds, so run the command again after you edit a test.
 
 A failing test is a result, not a broken build. `npm test` fails only when the run cannot be trusted: a file or font does not load, or the canary passes.
 
