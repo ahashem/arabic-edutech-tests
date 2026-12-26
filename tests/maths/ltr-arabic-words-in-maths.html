@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar">
+<meta charset="utf-8">
+<title>Arabic words inside left-to-right maths read right to left</title>
+<link rel="help" href="https://www.w3.org/TR/arabic-math/">
+<link rel="match" href="ltr-arabic-words-in-maths-ref.html">
+<link rel="mismatch" href="ltr-arabic-words-in-maths-notref.html">
+<meta name="assert" content="In إذا كان x &lt; 0, written left to right, the letters join and إذا is the rightmost word.">
+<meta name="criterion" content="MIX-1">
+<meta name="styles" content="moroccan-ltr">
+<meta name="countries" content="MA">
+<meta name="fuzzy" content="maxDifference=255;totalPixels=10">
+<link rel="stylesheet" href="../support/maths.css">
+<div id="box"><math dir="ltr" data-tex="\text{إذا كان}\quad x&lt;0"><mtext>إذا كان</mtext><mspace width="0.5em"></mspace><mi>x</mi><mo>&lt;</mo><mn>0</mn></math></div>

@@ -102,7 +102,7 @@ Add files to `tests/maths/`: `name.html`, `name-ref.html` and, where possible, `
 - `<meta name="review" content="eye">` marks a test where the shape of a glyph matters, which the "your browser" page cannot measure.
 - `<meta name="renderers" content="katex mathjax">` limits which of `mathml`, `katex` and `mathjax` run. Without it, all three do. Say why in the note.
 - A reference may use `<div id="box" class="pieces">` to place characters in the order written, or `class="flip"` to mirror a left-to-right drawing.
-- `<meta name="note">` is shown with the results, for what a reader needs to judge a fail. `<meta name="fuzzy" content="maxDifference=255;totalPixels=40">` allows a few anti-aliasing pixels. Only `totalPixels` is read, after ignoring very faint differences.
+- `<meta name="note">` is shown with the results, for what a reader needs to judge a fail. `<meta name="note-ar">` adds a line in Arabic under it. `<meta name="measure" content="characters">` makes the "your browser" page compare character positions without the `<math>` box. `<meta name="fuzzy" content="maxDifference=255;totalPixels=40">` allows a few anti-aliasing pixels. Only `totalPixels` is read, after ignoring very faint differences.
 
 The native MathML pages need no script, so they can be offered to Web Platform Tests with their support files.
 

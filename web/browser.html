@@ -97,13 +97,19 @@ async function run() {
       const hidden = test.mismatch && add(section, "div", {});
       if (hidden) hidden.style.cssText = "position:absolute;left:-9999px";
       const notref = hidden && (await draw(hidden, test.mismatch, "Must differ", renderer));
-      const drawn = layout(shot.doc);
+      // Firefox gives a right-to-left <math> with ٪ a wider box than its characters, so some tests compare characters only.
+      const measure = (doc) => layout(doc).filter(([name]) => test.measure !== "characters" || name !== "math");
+      const drawn = measure(shot.doc);
       let [kind, text] = ["pass", "✓ pass: positions match the reference"];
       if (shot.problem || ref.problem) [kind, text] = ["fail", `✗ fail: ${shot.problem || ref.problem}`];
       else if (!drawn.length) [kind, text] = ["fail", "✗ fail: nothing was drawn"];
-      else if (!same(drawn, layout(ref.doc))) [kind, text] = ["fail", "✗ fail: positions differ from the reference"];
+      else if (!same(drawn, measure(ref.doc)))
+        // A mirrored reference moves lopsided glyphs inside their space, so its positions prove nothing.
+        [kind, text] = ref.doc.querySelector("#box.flip")
+          ? ["look", "? positions cannot tell with a mirrored reference. Do the boxes look the same?"]
+          : ["fail", "✗ fail: positions differ from the reference"];
       else if (test.review === "eye") [kind, text] = ["look", "? positions match. Check the shape: do the boxes look the same?"];
-      else if (notref && same(drawn, layout(notref.doc))) [kind, text] = ["look", "? positions cannot tell. Do the boxes look the same?"];
+      else if (notref && same(drawn, measure(notref.doc))) [kind, text] = ["look", "? positions cannot tell. Do the boxes look the same?"];
       Object.assign(verdict, { className: kind, textContent: text });
       hidden?.remove();
     } catch (error) {

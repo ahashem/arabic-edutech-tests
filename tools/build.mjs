@@ -34,6 +34,8 @@ for (const path of (await readdir("tests", { recursive: true })).sort()) {
     // Empty means every renderer.
     renderers: meta("renderers").split(" ").filter(Boolean),
     note: meta("note"),
+    noteAr: meta("note-ar"),
+    measure: meta("measure"),
     maxPixels: Number(meta("fuzzy").match(/totalPixels=(\d+)/)?.[1] ?? 0),
     test: path,
     match: beside(link("match")),
