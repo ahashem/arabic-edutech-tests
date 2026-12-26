@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar">
+<meta charset="utf-8">
+<title>An Arabic letter does not reorder left-to-right maths</title>
+<link rel="help" href="https://www.w3.org/TR/arabic-math/">
+<link rel="match" href="ltr-arabic-letter-keeps-term-order-ref.html">
+<link rel="mismatch" href="ltr-arabic-letter-keeps-term-order-notref.html">
+<meta name="assert" content="In 1 + ب − 2, written left to right, the order stays 1, ب, 2.">
+<meta name="criterion" content="DIR-3">
+<meta name="styles" content="moroccan-ltr persian-ltr">
+<meta name="countries" content="MA IR">
+<meta name="fuzzy" content="maxDifference=255;totalPixels=10">
+<link rel="stylesheet" href="../support/maths.css">
+<div id="box"><math dir="ltr" data-tex="1+ب-2"><mn>1</mn><mo>+</mo><mi>ب</mi><mo>−</mo><mn>2</mn></math></div>

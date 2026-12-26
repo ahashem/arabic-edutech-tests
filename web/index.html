@@ -8,6 +8,8 @@
 <h1>Arabic EdTech tests <span lang="ar" dir="rtl">اختبارات التقنية التعليمية العربية</span></h1>
 <p lang="ar" dir="rtl">هل تظهر الرياضيات العربية ظهورًا صحيحًا من اليمين إلى اليسار؟ كل خانة تقارن صفحة اختبار بصفحة مرجعية في متصفح واحد وبطريقة رسم واحدة.</p>
 <p>Each cell compares a test page with a reference page, pixel by pixel, in one browser with one renderer. KaTeX and MathJax get the TeX source inside a <code>dir="rtl"</code> element, with default settings and no Arabic extension. A fail means this input is not drawn correctly that way; it may be a missing feature rather than a bug. A pass covers only the case shown: it does not mean a library supports right-to-left maths. The canary must fail everywhere. Open a result to see both pages.</p>
+<p>Results use each library's default settings. We found no right-to-left maths option in the current documentation of KaTeX or MathJax (checked 26 December 2026). Arabic support for MathJax comes from separate third-party extensions, such as <a href="https://github.com/AhmedAlmaghz/mathjax4arabic">mathjax4arabic</a> for MathJax 4, which are not run here. Where we know a workaround, it is shown under the test it fixes.</p>
+<p lang="ar" dir="rtl">النتائج بالإعدادات الافتراضية لكل مكتبة. لم نجد في التوثيق الحالي لمكتبتي KaTeX وMathJax خيارًا لكتابة الرياضيات من اليمين إلى اليسار (راجعناه في 26 ديسمبر 2026). يأتي دعم العربية في MathJax من إضافات مستقلة من طرف ثالث، مثل <bdi>mathjax4arabic</bdi> للإصدار 4، ولم نشغّلها هنا. وإذا عرفنا حلًا بديلًا ذكرناه تحت الاختبار الذي يصلحه.</p>
 <p id="run">Loading…</p>
 <div class="scroll"><table id="results"></table></div>
 <script type="module">
@@ -30,6 +32,7 @@ if (!response.ok) {
     const row = table.insertRow();
     const title = Object.assign(document.createElement("th"), { textContent: test.title, title: test.assert });
     if (test.note) title.append(Object.assign(document.createElement("small"), { textContent: test.note }));
+    if (test.noteAr) title.append(Object.assign(document.createElement("small"), { textContent: test.noteAr, lang: "ar", dir: "rtl" }));
     row.append(title);
     for (const [browser, renderer] of columns) {
       const result = results[test.id][`${browser}/${renderer}`];
