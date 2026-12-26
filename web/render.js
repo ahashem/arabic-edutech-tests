@@ -17,7 +17,9 @@ window.renderWith = async (renderer) => {
   }
   const math = document.querySelector("math");
   const target = document.createElement("span");
-  target.dir = math.dir;
+  // getAttribute, because MathML elements have no dir property in every browser.
+  const direction = math.getAttribute("dir");
+  target.setAttribute("dir", direction);
   let problem = "";
   if (renderer === "katex") {
     await load("link", { rel: "stylesheet", href: `${site}vendor/katex/katex.min.css` });
@@ -48,5 +50,7 @@ window.renderWith = async (renderer) => {
     math.replaceWith(target);
   }
   await document.fonts.ready;
+  if (target.isConnected && getComputedStyle(target).direction !== direction)
+    throw new Error(`The ${direction} direction was not applied`);
   return problem;
 };

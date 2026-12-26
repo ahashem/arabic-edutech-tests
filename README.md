@@ -26,7 +26,7 @@ Add files to `tests/maths/`: `name.html`, `name-ref.html` and, where possible, `
 - Each page has one `<math>` in `<div id="box">`. Its `data-tex` attribute is what KaTeX and MathJax draw. For them, `<math>` becomes a `<span>` with the same `dir`.
 - `<link rel="help">` is the reference for the behaviour. The `criterion`, `styles` and `countries` metadata label the test.
 - `<meta name="review" content="eye">` marks a test where the shape of a glyph matters, which the "your browser" page cannot measure.
-- `<meta name="fuzzy" content="maxDifference=255;totalPixels=40">` allows a few anti-aliasing pixels. Only `totalPixels` is read, after ignoring very faint differences.
+- `<meta name="note">` is shown with the results, for what a reader needs to judge a fail. `<meta name="fuzzy" content="maxDifference=255;totalPixels=40">` allows a few anti-aliasing pixels. Only `totalPixels` is read, after ignoring very faint differences.
 
 The native MathML pages need no script, so they can be offered to Web Platform Tests with their support files.
 

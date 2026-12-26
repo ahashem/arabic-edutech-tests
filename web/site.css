@@ -1,5 +1,6 @@
 body { margin: 0 auto; max-width: 75rem; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #111; background: #fff; }
 nav a { margin-inline-end: 1rem; }
+th small { display: block; font-weight: 400; max-width: 18rem; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: start; vertical-align: top; }

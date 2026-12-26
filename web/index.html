@@ -29,6 +29,7 @@ if (!response.ok) {
   for (const test of tests) {
     const row = table.insertRow();
     const title = Object.assign(document.createElement("th"), { textContent: test.title, title: test.assert });
+    if (test.note) title.append(Object.assign(document.createElement("small"), { textContent: test.note }));
     row.append(title);
     for (const [browser, renderer] of columns) {
       const result = results[test.id][`${browser}/${renderer}`];

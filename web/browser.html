@@ -83,6 +83,7 @@ async function run() {
     const section = add(main, "section", {});
     add(section, "h2", { textContent: test.title });
     add(section, "p", { textContent: test.assert });
+    if (test.note) add(section, "p", { textContent: test.note });
     const verdict = add(section, "p", { textContent: "Running…" });
     verdict.setAttribute("role", "status");
     try {

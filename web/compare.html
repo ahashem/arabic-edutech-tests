@@ -16,6 +16,7 @@ const main = document.querySelector("main");
 const add = (tag, props) => main.appendChild(Object.assign(document.createElement(tag), props));
 add("h1", { textContent: test.title });
 add("p", { textContent: test.assert });
+if (test.note) add("p", { textContent: test.note, className: "look" });
 add("p", { textContent: `${column}: ${result.pass ? "✓ pass" : `✗ fail. ${result.note}`}`, className: result.pass ? "pass" : "fail" });
 for (const [kind, label] of [["test", "Test"], ["ref", "Reference"]]) {
   const figure = add("figure", {});
