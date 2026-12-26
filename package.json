@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tools/run.mjs",
-    "serve": "node tools/serve.mjs site"
+    "test": "node tools/run.mjs"
   },
   "devDependencies": {
     "@fontsource/amiri": "6.0.0",
