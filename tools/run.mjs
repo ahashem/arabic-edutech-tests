@@ -51,6 +51,7 @@ for (const name of BROWSERS) {
   );
   for (const renderer of RENDERERS) {
     for (const test of tests) {
+      if (test.renderers.length && !test.renderers.includes(renderer)) continue;
       const shot = await draw(context, test.test, renderer);
       const ref = await draw(context, test.match, renderer);
       const notref = test.mismatch && (await draw(context, test.mismatch, renderer));

@@ -4,5 +4,8 @@
 body { margin: 0; background: #fff; color: #000; }
 #box { display: flex; justify-content: center; align-items: center; width: 320px; height: 120px;
   font: 40px TestMath, TestArabic; }
+#box p { margin: 0; font-size: 30px; white-space: nowrap; }
+/* For references: places every character in the order written, without bidirectional reordering. */
+#box.pieces math, #box.pieces math *, #box.pieces math + *, #box.pieces span[dir] * { unicode-bidi: bidi-override; }
 #box.flip { transform: scaleX(-1); }
 math { font-family: TestMath, TestArabic; }

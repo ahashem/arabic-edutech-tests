@@ -19,7 +19,8 @@ window.renderWith = async (renderer) => {
   const target = document.createElement("span");
   // getAttribute, because MathML elements have no dir property in every browser.
   const direction = math.getAttribute("dir");
-  target.setAttribute("dir", direction);
+  // No dir means the page leaves the direction to the tool, which is itself what some tests check.
+  if (direction) target.setAttribute("dir", direction);
   let problem = "";
   if (renderer === "katex") {
     await load("link", { rel: "stylesheet", href: `${site}vendor/katex/katex.min.css` });
@@ -50,7 +51,7 @@ window.renderWith = async (renderer) => {
     math.replaceWith(target);
   }
   await document.fonts.ready;
-  if (target.isConnected && getComputedStyle(target).direction !== direction)
+  if (target.isConnected && direction && getComputedStyle(target).direction !== direction)
     throw new Error(`The ${direction} direction was not applied`);
   return problem;
 };

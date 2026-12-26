@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ar">
+<meta charset="utf-8">
+<title>A left-to-right equation in an Arabic sentence keeps its order</title>
+<link rel="help" href="https://www.unicode.org/reports/tr9/">
+<link rel="match" href="ltr-equation-in-arabic-sentence-ref.html">
+<link rel="mismatch" href="ltr-equation-in-arabic-sentence-notref.html">
+<meta name="assert" content="x − 3 = 7 reads from left to right between the Arabic words when the page sets no direction on the equation.">
+<meta name="criterion" content="MIX-2">
+<meta name="styles" content="moroccan-ltr">
+<meta name="countries" content="MA">
+<meta name="fuzzy" content="maxDifference=255;totalPixels=10">
+<meta name="note" content="The page sets no direction on the equation. MathML is left to right by default. A library needs dir=ltr around its output if it does not set that itself.">
+<link rel="stylesheet" href="../support/maths.css">
+<div id="box"><p dir="rtl">حل <math data-tex="x-3=7"><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>7</mn></math> الآن</p></div>

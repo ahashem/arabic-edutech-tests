@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arabic EdTech tests: results</title>
 <link rel="stylesheet" href="site.css">
-<nav><a href="index.html">Results</a><a href="browser.html">Run in your browser</a></nav>
+<nav><a href="index.html">Results</a><a href="browser.html">Run in your browser</a><a href="scope.html">Scope</a></nav>
 <h1>Arabic EdTech tests <span lang="ar" dir="rtl">اختبارات التقنية التعليمية العربية</span></h1>
 <p lang="ar" dir="rtl">هل تظهر الرياضيات العربية ظهورًا صحيحًا من اليمين إلى اليسار؟ كل خانة تقارن صفحة اختبار بصفحة مرجعية في متصفح واحد وبطريقة رسم واحدة.</p>
 <p>Each cell compares a test page with a reference page, pixel by pixel, in one browser with one renderer. KaTeX and MathJax get the TeX source inside a <code>dir="rtl"</code> element, with no Arabic extension. A pass covers only the case shown: it does not mean a library supports right-to-left maths. The canary must fail everywhere. Open a result to see both pages.</p>
@@ -34,6 +34,10 @@ if (!response.ok) {
     for (const [browser, renderer] of columns) {
       const result = results[test.id][`${browser}/${renderer}`];
       const cell = row.insertCell();
+      if (!result) {
+        cell.textContent = "not run";
+        continue;
+      }
       cell.className = result.pass ? "pass" : "fail";
       cell.append(Object.assign(document.createElement("a"), {
         textContent: result.pass ? "✓ pass" : "✗ fail",

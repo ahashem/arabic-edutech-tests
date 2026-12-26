@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar">
+<meta charset="utf-8">
+<title>A mirrored root grows to cover a fraction</title>
+<link rel="help" href="https://www.w3.org/TR/arabic-math/">
+<link rel="match" href="rtl-tall-root-mirrors-ref.html">
+<link rel="mismatch" href="rtl-tall-root-mirrors-notref.html">
+<meta name="assert" content="A right-to-left square root over a fraction is the mirror image of a left-to-right one.">
+<meta name="criterion" content="MIR-5">
+<meta name="styles" content="arabic-rtl">
+<meta name="countries" content="EG SA">
+<meta name="review" content="eye">
+<meta name="fuzzy" content="maxDifference=255;totalPixels=40">
+<meta name="note" content="The test font, STIX Two Math, has no rtlm (right-to-left mirroring) feature, so this result depends on the font: Chromium does not mirror the root with this one. The fraction holds plus signs so that the reference can be a flipped image.">
+<link rel="stylesheet" href="../support/maths.css">
+<div id="box"><math dir="rtl" data-tex="\sqrt{\frac{+}{+}}"><msqrt><mfrac><mo>+</mo><mo>+</mo></mfrac></msqrt></math></div>
