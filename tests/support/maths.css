@@ -1,0 +1,8 @@
+/* Fonts are bundled so that every browser draws the same glyphs. */
+@font-face { font-family: TestArabic; src: url(fonts/amiri-arabic-400-normal.woff2); }
+@font-face { font-family: TestMath; src: url(fonts/stix-two-math-math-400-normal.woff2); }
+body { margin: 0; background: #fff; color: #000; }
+#box { display: flex; justify-content: center; align-items: center; width: 320px; height: 120px;
+  font: 40px TestMath, TestArabic; }
+#box.flip { transform: scaleX(-1); }
+math { font-family: TestMath, TestArabic; }

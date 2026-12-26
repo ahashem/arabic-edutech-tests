@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic EdTech tests: results</title>
+<link rel="stylesheet" href="site.css">
+<nav><a href="index.html">Results</a><a href="browser.html">Run in your browser</a></nav>
+<h1>Arabic EdTech tests <span lang="ar" dir="rtl">اختبارات التقنية التعليمية العربية</span></h1>
+<p lang="ar" dir="rtl">هل تظهر الرياضيات العربية ظهورًا صحيحًا من اليمين إلى اليسار؟ كل خانة تقارن صفحة اختبار بصفحة مرجعية في متصفح واحد وبطريقة رسم واحدة.</p>
+<p>Each cell compares a test page with a reference page, pixel by pixel, in one browser with one renderer. KaTeX and MathJax get the TeX source inside a <code>dir="rtl"</code> element, with no Arabic extension. The canary must fail everywhere. Open a result to see both pages.</p>
+<p id="run">Loading…</p>
+<div class="scroll"><table id="results"></table></div>
+<script type="module">
+const response = await fetch("results/results.json");
+if (!response.ok) {
+  document.querySelector("#run").textContent = "No saved results yet. Run npm test.";
+} else {
+  const { date, platform, browsers, renderers, tests, results } = await response.json();
+  document.querySelector("#run").textContent =
+    `Run on ${date.slice(0, 10)}, ${platform}. ` +
+    Object.entries(browsers).map(([name, version]) => `${name} ${version}`).join(", ") +
+    ` (Playwright builds; WebKit is not Safari). KaTeX ${renderers.katex}, MathJax ${renderers.mathjax}.`;
+  const names = { chromium: "Chromium", firefox: "Firefox", webkit: "WebKit", mathml: "MathML", katex: "KaTeX", mathjax: "MathJax" };
+  const columns = Object.keys(renderers).flatMap((renderer) => Object.keys(browsers).map((browser) => [browser, renderer]));
+  const table = document.querySelector("#results");
+  const head = table.insertRow();
+  for (const text of ["Test", ...columns.map(([browser, renderer]) => `${names[renderer]} in ${names[browser]}`)])
+    head.append(Object.assign(document.createElement("th"), { textContent: text }));
+  for (const test of tests) {
+    const row = table.insertRow();
+    const title = Object.assign(document.createElement("th"), { textContent: test.title, title: test.assert });
+    if (test.note) title.append(Object.assign(document.createElement("small"), { textContent: test.note }));
+    row.append(title);
+    for (const [browser, renderer] of columns) {
+      const result = results[test.id][`${browser}/${renderer}`];
+      const cell = row.insertCell();
+      cell.className = result.pass ? "pass" : "fail";
+      cell.append(Object.assign(document.createElement("a"), {
+        textContent: result.pass ? "✓ pass" : "✗ fail",
+        title: result.note,
+        href: `compare.html?${new URLSearchParams({ test: test.id, column: `${browser}/${renderer}` })}`,
+      }));
+    }
+  }
+}
+</script>
